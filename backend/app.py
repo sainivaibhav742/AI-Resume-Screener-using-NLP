@@ -2,10 +2,14 @@
 from flask import Flask, request, render_template, redirect, url_for
 import os
 from werkzeug.utils import secure_filename
-from model.resume_matcher import match_resume  # This must return a dictionary
+from model.resume_matcher import match_resume
+from database import SessionLocal, init_db
+from models import ScreeningResult
+import crud
 
 # Initialize Flask app
 app = Flask(__name__)
+init_db()  # Initialize the database
 
 UPLOAD_FOLDER = 'uploads'
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
@@ -44,12 +48,27 @@ def upload_resume():
         file.save(file_path)
 
         try:
-            result = match_resume(file_path)  # ✅ Ensure you're passing only 1 argument
+            job_description = request.form['job_description']
+            result = match_resume(file_path, job_description)
+
+            # Store result in the database using the CRUD function
+            db = SessionLocal()
+            crud.create_screening_result(db=db, result=result)
+            db.close()
+
             return render_template('result.html', result=result)
         except Exception as e:
             return f"Error processing resume: {str(e)}", 500
     else:
         return "Invalid file type. Only PDF and DOCX are allowed.", 400
 
+@app.route('/history')
+def history():
+    db = SessionLocal()
+    results = crud.get_all_screening_results(db=db)
+    db.close()
+    return render_template('history.html', results=results)
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    print("Starting Flask server...")
+    app.run(debug=True, host='0.0.0.0', port=5001)

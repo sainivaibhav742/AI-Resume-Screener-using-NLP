@@ -9,25 +9,23 @@ An intelligent Resume Screening App that uses Natural Language Processing (NLP) 
 | Category             | Technologies / Libraries |
 |----------------------|--------------------------|
 | **Programming Language** | Python 3.x |
-| **Web Framework**         | Flask / Streamlit |
-| **NLP & Text Processing** | spaCy, scikit-learn, re, NLTK (optional) |
+| **Web Framework**         | Flask |
+| **NLP & Text Processing** | spaCy, scikit-learn |
 | **Resume Parsing**        | pdfminer.six, python-docx |
-| **Frontend**              | HTML5, CSS3, Jinja2 (if Flask) |
+| **Database**              | SQLAlchemy, SQLite |
+| **Frontend**              | HTML5, CSS3, Jinja2 |
 | **Utilities**             | Pandas, NumPy, os, shutil |
 
 ---
 
 ## 💡 Features
 
-- 🧠 **NLP-Powered Resume Parsing**
-- 🏆 **Resume Scoring & Ranking** based on job relevance
-- 🔍 **Keyword Extraction & Matching**
-- 📊 **Skill Gap Identification**
-- 🧾 **PDF/Docx Resume Support**
-- 💻 **Streamlit or Flask Web App UI**
-- 🌐 **Drag & Drop Upload Interface**
-- 🎨 Clean, modern, and user-friendly design
+- 🧠 **Dynamic Keyword Extraction**: Automatically extracts relevant keywords from the job description using spaCy.
+- 🏆 **Advanced Scoring with TF-IDF**: Calculates a cosine similarity score between the resume and the job description for a more accurate match.
+- 💾 **Database Integration**: Stores all screening results in a SQLite database for persistence and later review.
+- 📊 **Detailed Results Page**: Displays a detailed analysis of the screening result, including a score, status, and matched keywords.
+- 📜 **Screening History**: Provides a history page to view all past screening results.
+- 🧾 **PDF/Docx Resume Support**: Supports both PDF and DOCX resume formats.
+- 💻 **Flask Web App UI**: A clean and modern user interface built with Flask and Jinja2.
 
 ---
-
-
